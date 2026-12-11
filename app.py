@@ -4,6 +4,8 @@ from api_utils import *
 
 app = Flask(__name__)
 
+update_season_csv()
+
 def format_match_weather(weather, match_date):
     if not weather or 'hourly' not in weather:
         return None

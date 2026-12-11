@@ -1,12 +1,29 @@
-from audioop import reverse
-
 import requests
 import glob
 import pandas as pd
+import os
 from weather_service import get_weather_for_date, get_weather_forecast_for_date
 
 API_KEY = '123'
 BASE_URL = 'https://www.thesportsdb.com/api/v1/json'
+
+def update_season_csv():
+    csv_path = os.path.join(os.path.dirname(__file__), 'Seasons', '2026-2027.csv')
+    try:
+        response = requests.get('https://www.thesportsdb.com/season/4328-english-premier-league/2026-2027?csv=1&all=1', timeout=10)
+        if response.status_code == 200:
+            import re
+            import html
+            match = re.search(r"<textarea[^>]*>([^<]+)</textarea>", response.text)
+            if match:
+                csv_data = html.unescape(match.group(1))
+                with open(csv_path, 'w') as f:
+                    f.write(csv_data)
+                print(f"CSV updated: {len(csv_data.splitlines())} rows")
+                return True
+    except Exception as e:
+        print(f"CSV update failed: {e}")
+    return False
 
 def fetch_team_stats(): # uses API to get team id
     # Example fetch team stats from the API
