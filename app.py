@@ -128,6 +128,7 @@ def home():
          leeds_current_points = fetch_season_points(),
          last_five_games_str = last_five_games_str,
          last_five_games = last_five_display,
+         feature_importance_sorted = sorted(prediction.get('feature_importance', {}).items(), key=lambda x: abs(x[1]), reverse=True) if prediction else [],
  )
 
 @app.errorhandler(500)

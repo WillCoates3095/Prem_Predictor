@@ -75,6 +75,28 @@
             <span class="tile-label">Under 2.5</span>
           </div>
         </div>
+
+        {% if feature_importance_sorted %}
+          <details class="feature-importance-details">
+            <summary>What led to this prediction?</summary>
+            <div class="feature-importance-panel">
+              <p class="feature-info">Variables that influenced this {{ prediction.prediction }} prediction, ranked by impact:</p>
+              <div class="feature-list">
+                {% for feature_name, importance_value in feature_importance_sorted %}
+                  {% set formatted_name = feature_name.replace('_', ' ').title() %}
+                  {% set bar_width = (importance_value / feature_importance_sorted[0][1] * 100) if feature_importance_sorted[0][1] > 0 else 0 %}
+                  <div class="feature-row">
+                    <span class="feature-label">{{ formatted_name }}</span>
+                    <div class="feature-bar-track">
+                      <div class="feature-bar-fill" style="width: {{ bar_width }}%;"></div>
+                    </div>
+                    <span class="feature-value">{{ "%.1f"|format(importance_value) }}%</span>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </details>
+        {% endif %}
       {% else %}
         <p class="empty">No prediction available.</p>
       {% endif %}
